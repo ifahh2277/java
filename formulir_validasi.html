@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Pendaftaran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="myForm">
+    <h3>Formulir Pendaftaran</h3>
+
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda">
+
+    <label for="email">Email:</label>
+    <input type="text" id="email" name="email" placeholder="nama@domain.com">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" placeholder="Minimal 8 karakter">
+
+    <p class="error" id="errorMsg"></p>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Mencegah pengiriman form sebelum validasi
+
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Reset pesan error
+      errorMsg.textContent = "";
+
+      // Validasi input kosong
+      if (!nama || !email || !password) {
+        errorMsg.textContent = "Semua kolom harus diisi!";
+        return;
+      }
+
+      // Validasi format email
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        errorMsg.textContent = "Format email tidak valid! Contoh: nama@domain.com";
+        return;
+      }
+
+      // Validasi panjang password
+      if (password.length < 8) {
+        errorMsg.textContent = "Password harus minimal 8 karakter!";
+        return;
+      }
+
+      // Jika semua valid, tampilkan pesan sukses
+      alert("Form berhasil dikirim!\nNama: " + nama + "\nEmail: " + email);
+      document.getElementById("myForm").reset();
+    );
+  </script>
+
+</body>
+</html>
